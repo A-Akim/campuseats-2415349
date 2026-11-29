@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { changePickupTime, cancelOrder } from '../services/orders.js'
-// Update and Delete for one order.
-// OrdersPage shows it only while status is 'Received'.
+
 function OrderActions({ order }) {
  const [time, setTime] = useState(order.pickupTime)
  const [error, setError] = useState('')

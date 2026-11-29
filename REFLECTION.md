@@ -37,3 +37,38 @@ Bug :
 What happened: Clicking the "Add to cart" button on a menu item did nothing and caused an error (onAdd is not a function).
 The cause: In VendorPage.jsx, <MenuList items={items} /> was rendered without passing the onAdd prop. Because onAdd was undefined, clicking the button inside MenuItemCard.jsx failed to trigger any action.
 The fix: Imported useCart in VendorPage.jsx, extracted addToCart, and passed it down to the component: <MenuList items={items} onAdd={handleAdd} />.
+
+
+# Week 7 reflection
+
+1 Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+```
+allow create: if signedIn()
+  && request.resource.data.studentUid == request.auth.uid
+  && request.resource.data.status == 'Received'
+  && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+```
+
+This is the rule for placing a new order. signedIn() checks that request.auth is not null, so a visitor who is not logged in is stopped straight away. The second line checks that the studentUid saved in the new order is the same as the uid of the person sending it, so a student cannot place an order under someone else's name. The third line forces every new order to start as 'Received', so a student cannot create an order that already says Ready or Collected. The last line uses my vendorOwner() function to read the shop's ownerUid from vendors/{vendorId} and checks that the order's vendorOwnerUid matches it, so the order can only be sent to the real owner of that shop. All four conditions are joined with &&, so if any one of them is false the write fails with permission-denied.
+
+2 For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+| Collection | Who can read | Who can write |
+|---|---|---|
+| users/{uid} | The user themselves, or an admin | Create: the user, only with role 'student'. Update: the user without changing role, or an admin. Delete: admin only |
+| vendors/{vendorId} | Anyone if approved is true; the owner and admin can also read an unapproved shop | Create: admin, or a signed-in user applying for their own shop with approved false. Update: admin, or the owner without changing approved or ownerUid. Delete: admin only |
+| vendors/{vendorId}/menu/{itemId} | Everyone (even when logged out) | Only the shop owner (vendorOwner(vendorId)) or an admin |
+| orders/{orderId} | The student who placed it, the shop owner (vendorOwnerUid), or an admin | Create: the student, for themselves, status Received, correct shop owner. Update: the shop owner can change only status; the student can change only pickupTime while it is Received. Delete: the student while it is Received |
+| recent/{uid} (my feature) | Only that user | Only that user |
+
+3 Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+Hiding the buttons only changes what the student sees on the page, but the React code and the Firebase config are downloaded to the student's browser. A student can open the browser console, or write a small script, and call updateDoc on vendors/{vendorId}/menu/{itemId} directly without ever using my buttons, and RoleRoute will not stop that because it only runs in the UI. What actually stops it is firestore.rules, because the rules run on Google's server and check every request. The menu rule only allows a write if the user is an admin or vendorOwner(vendorId) == request.auth.uid, so the student's request is rejected with permission-denied no matter how it was sent.
+
+
+Bug (Week 7):
+Student could not place an order
+What happened: After publishing the security rules, clicking Place order as a student failed with permission-denied, and the Rules Playground also gave an error "Property vendorOwnerUid is undefined on object" when testing an old order.
+The cause: The new create rule needs vendorOwnerUid on every order, but my placeOrders in src/services/orders.js was missing the line that saves it. The cart in localStorage also still had items that were added before I changed VendorPage.jsx, so they did not carry vendorOwnerUid, and my old orders in Firestore did not have the field at all.
+The fix: Added vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null to batch.set in placeOrders, emptied the cart and added the items again, checked that my shop's ownerUid was set to my vendor account, and used a new order for the Playground test.

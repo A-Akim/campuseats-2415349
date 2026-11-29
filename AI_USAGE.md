@@ -80,3 +80,15 @@ None
 One thing the AI got wrong and how I fixed it:
 The AI initially suggested calling setRecentlyViewed([]) directly inside the synchronous body of useEffect, which triggered a React cascading renders error. Fixed it by removing setState from the effect body and deriving the value conditionally instead.
   
+
+## Week 7
+- Tool(s):
+  Claude
+- What I asked for:
+  - To guide me step by step through Part B: profiles and roles, RoleRoute, apply as vendor and admin approval, the vendor dashboard, and the security rules.
+  - How to fix the setLoading(true) inside useEffect problem in the sheet's useSubscription hook.
+  - How to use the Rules Playground, and how to fix the "Null value error" and "Property vendorOwnerUid is undefined" errors.
+  - Why the student could not place an order after the rules were published.
+
+
+

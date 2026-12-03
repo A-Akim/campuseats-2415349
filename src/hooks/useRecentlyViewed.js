@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './useAuth.js'
 import { subscribeToRecentlyViewed, saveRecentlyViewed } from '../services/recent.js'
+import { addToRecent } from '../features.js'
 
 export function useRecentlyViewed() {
   const { user } = useAuth()
   const [recentlyViewed, setRecentlyViewed] = useState([])
 
   useEffect(() => {
-    if (!user) 
+    if (!user)
       return
 
     const unsubscribe = subscribeToRecentlyViewed(
@@ -16,22 +17,13 @@ export function useRecentlyViewed() {
       (err) => console.error('Recently viewed listener error:', err)
     )
 
-    return unsubscribe 
+    return unsubscribe
   }, [user])
 
   async function addRecentItem(item, vendorId, vendorName) {
     if (!user) return
 
-    const filtered = recentlyViewed.filter((i) => i.id !== item.id)
-    
-    const newItem = {
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      vendorId,
-      vendorName,
-    }
-    const updated = [newItem, ...filtered].slice(0, 5)
+    const updated = addToRecent(recentlyViewed, item, vendorId, vendorName)
 
     try {
       await saveRecentlyViewed(user.uid, updated)

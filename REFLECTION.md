@@ -72,3 +72,24 @@ Student could not place an order
 What happened: After publishing the security rules, clicking Place order as a student failed with permission-denied, and the Rules Playground also gave an error "Property vendorOwnerUid is undefined on object" when testing an old order.
 The cause: The new create rule needs vendorOwnerUid on every order, but my placeOrders in src/services/orders.js was missing the line that saves it. The cart in localStorage also still had items that were added before I changed VendorPage.jsx, so they did not carry vendorOwnerUid, and my old orders in Firestore did not have the field at all.
 The fix: Added vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null to batch.set in placeOrders, emptied the cart and added the items again, checked that my shop's ownerUid was set to my vendor account, and used a new order for the Playground test.
+
+
+# Week 8
+
+1. List your tests (at least three). For each, say what it checks and what bug it would catch.
+The first test checks that validateCheckout returns a "between" error for a 23:15 pickup time, which catches out-of-hours orders passing validation.
+The second test checks that the "Sold out" button is disabled when available is false, which stops sold-out items being added to the cart.
+The third test mocks useAuth to check that a guest is redirected to the login page, without calling Firebase.
+The Recently viewed test checks that addToRecent keeps only five items, with the newest first.
+
+2. Describe your deployment: the steps you ran, your live URL, and one problem you hit (for example, a 404 on refresh) with its fix.
+Firebase Hosting was set up with firebase init hosting, using dist as the public folder.
+A rewrite in firebase.json sends every path to index.html, so deep links such as /orders load.
+The app was deployed with npm run deploy to https://campuseats-2415349.web.app.
+A missing comma in package.json stopped the deploy script, and adding the comma fixed it.
+
+3. Name one decision from Weeks 5 to 8 that you would make differently now, and why.
+In Week 6, the validation logic was kept inside CheckoutForm.
+This made the rules hard to test on their own.
+A better approach is to place validation in a pure function such as validateCheckout from the start.
+Moving it out in Week 8 allowed edge cases such as 23:15 to be tested directly.

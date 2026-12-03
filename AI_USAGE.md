@@ -90,5 +90,12 @@ The AI initially suggested calling setRecentlyViewed([]) directly inside the syn
   - How to use the Rules Playground, and how to fix the "Null value error" and "Property vendorOwnerUid is undefined" errors.
   - Why the student could not place an order after the rules were published.
 
+## Week 8
+- Tools: Claude 
+- What I asked:
+  - How to install React DevTools and use the Profiler to find re-renders after adding an item to the cart.
+  - How to add memo to MenuItemCard, useCallback and useMemo to the cart and vendor page, and React.lazy with Suspense for the three pages.
+  - How to set up Vitest and Testing Library, and how to move the checkout validation into its own file.
+  - How to move the recently viewed logic into a pure function for testing
 
 

@@ -12,6 +12,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute.jsx'
 import { AuthProvider } from './context/AuthProvider'
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import RecentPage from './pages/RecentPage.jsx'
 import './index.css'
 import { lazy } from 'react'
 
@@ -36,6 +37,7 @@ export default function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="recent" element={<RecentPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
 

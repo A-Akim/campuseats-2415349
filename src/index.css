@@ -182,3 +182,12 @@ wrap; }
  align-items: center; margin-top: 0.6rem; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
+/* Week 9: phone layout */
+@media (max-width: 480px) {
+  .header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
+  .nav { flex-wrap: wrap; gap: 0.75rem; font-size: 0.95rem; }
+  .container { padding: 1rem; }
+}
+
+.install-btn { border: 1px solid #fff; border-radius: 999px; padding: 0.1rem 0.7rem; font-weight: 600; }

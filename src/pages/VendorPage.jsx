@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import { useMemo, useCallback } from 'react'
 import { useVendor } from '../hooks/useVendor.js'
 import { useCart } from '../hooks/useCart.js'
 import { useRecentlyViewed } from '../hooks/useRecentlyViewed.js'
@@ -11,16 +12,20 @@ function VendorPage() {
   const { addToCart } = useCart()
   const { addRecentItem } = useRecentlyViewed()
 
+  // Hooks must stay above the early returns below.
+  const items = useMemo(
+    () => (menu ?? []).map((item) => ({ ...item, vendorName: vendor?.name, vendorOwnerUid: vendor?.ownerUid ?? null })),
+    [menu, vendor]
+  )
+
+  const handleAdd = useCallback((item) => {
+    addToCart(item)
+    addRecentItem(item, vendor.id, vendor.name)
+  }, [addToCart, addRecentItem, vendor])
+
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
-
-    const items = menu.map((item) => ({ ...item, vendorName: vendor.name, vendorOwnerUid: vendor.ownerUid ?? null }))
-
-  function handleAdd(item) {
-    addToCart(item)
-    addRecentItem(item, vendor.id, vendor.name)
-  }
 
   return (
     <section>

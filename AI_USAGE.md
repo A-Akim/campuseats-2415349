@@ -98,4 +98,12 @@ The AI initially suggested calling setRecentlyViewed([]) directly inside the syn
   - How to set up Vitest and Testing Library, and how to move the checkout validation into its own file.
   - How to move the recently viewed logic into a pure function for testing
 
-
+## Week 9
+- Tools: Claude (chat assistant)
+- What I asked:
+  - How to write the web app manifest and update index.html with the manifest link, theme colour, Apple icon and loading message.
+  - How to write the service worker (install, activate and fetch), register it only in production, and build the Install app button with beforeinstallprompt.
+  - How to test the app offline, add the no-cache header for sw.js, and install the app on my iPhone.
+  - How to add a "Recently viewed" manifest shortcut for my personal feature.
+- What I kept or changed:
+- One thing the AI got wrong: When the new shortcut did not appear, the AI said changing the cache name from v1 to v2 would fix it. It did not, because the browser still held old data. I had to clear the site data in DevTools and reload before both shortcuts showed.

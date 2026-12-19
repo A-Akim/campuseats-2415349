@@ -1,16 +1,15 @@
 
-const CACHE = 'campuseats-v2'
-
+const CACHE = 'campuseats-v3'
 
 const SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/favicon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png',
-  '/icons/apple-touch-icon.png',
+  '/icons/favicon.ico',
+  '/icons/pwa-192x192.png',
+  '/icons/pwa-512x512.png',
+  '/icons/maskable-icon-512x512.png',
+  '/icons/apple-touch-icon-180x180.png',
 ]
 
 

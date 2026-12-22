@@ -107,3 +107,9 @@ The AI initially suggested calling setRecentlyViewed([]) directly inside the syn
   - How to add a "Recently viewed" manifest shortcut for my personal feature.
 - What I kept or changed:
 - One thing the AI got wrong: When the new shortcut did not appear, the AI said changing the cache name from v1 to v2 would fix it. It did not, because the browser still held old data. I had to clear the site data in DevTools and reload before both shortcuts showed.
+
+## Week 10
+- Tool(s): Claude
+- What I asked: Guidance for Lab 10 Part B: switching to vite-plugin-pwa, filling TODOs 1–5 (maskable icon, /__/ denylist, 30-day image expiry, update prompt), the README offline table, and my Recently viewed thumbnails step.
+- What I kept, changed or rejected, and why: Kept the lab config but added ico to globPatterns so my favicon is precached; added a "Recent" link in the header because /recent was only reachable through the app shortcut; wrote the README "Why" column in my own words.
+- One thing the AI got wrong and how I fixed it: The photos did not show at first. The AI's first steps missed that my recently viewed list stores a copy of each item, so entries saved before I added photoUrl stayed null, and that I had to rebuild and click Reload because of registerType 'prompt'. I re-added the items after rebuilding and the photos appeared.

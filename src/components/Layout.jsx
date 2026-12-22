@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
+import ReloadPrompt from './ReloadPrompt.jsx'
 import { Suspense } from 'react'
 import { Loading } from './Status.jsx'
-
 
 export default function Layout() {
   return (
@@ -15,6 +15,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <ReloadPrompt />
     </>
   )
 }

@@ -1,9 +1,58 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Lab 10: Workbox writes dist/sw.js and the manifest from this config.
+    VitePWA({
+      registerType: 'prompt', // a new version waits for the user's Reload (B4)
+      manifest: {
+        name: 'CampusEats: Mahallah Food Pre-order',
+        short_name: 'CampusEats',
+        description: 'Pre-order food from IIUM mahallah cafeterias.',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        theme_color: '#00685e',
+        background_color: '#f7f8fa',
+        icons: [
+          { src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          // TODO 1: the maskable icon
+          { src: '/icons/maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+        shortcuts: [
+          { name: 'My orders', short_name: 'Orders', url: '/orders' },
+          // Personal feature (digit 9) from Week 9
+          { name: 'Recently viewed', short_name: 'Recent', url: '/recent' },
+        ],
+      },
+      workbox: {
+        // Precache every built file, including the lazy pages (Dashboard, Admin).
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        // B2: any page URL (/vendor/abc, /orders) opens offline from index.html...
+        navigateFallback: '/index.html',
+        // ...except /__/auth/ (Firebase Hosting): Google sign-in needs the network.
+        navigateFallbackDenylist: [/^\/__\//], // TODO 2
+        // B3: each urlPattern is copied into sw.js as text: write it in full.
+        runtimeCaching: [
+          {
+            // Menu photos: links to other sites, and a photo rarely changes.
+            urlPattern: ({ request }) => request.destination === 'image',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'menu-images',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 }, // TODO 3: 30 days
+              // 0 = an image from another site (an "opaque" response)
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.js'],

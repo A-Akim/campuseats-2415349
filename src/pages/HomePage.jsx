@@ -1,15 +1,22 @@
 import { Link } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import { useRecentlyViewed } from '../hooks/useRecentlyViewed'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import RecentlyViewed from '../components/RecentlyViewed.jsx'
 
 export default function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
-  const { recentlyViewed, clearRecent } = useRecentlyViewed()
+  const { recentlyViewed, clearRecent, pending } = useRecentlyViewed()
+  const online = useOnlineStatus()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
+
+  // Lab 11: offline on the very first visit, nothing is cached yet
+  if (!online && vendors.length === 0) {
+    return <p className="muted">Connect once to download the menus.</p>
+  }
 
   return (
     <>
@@ -32,8 +39,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Digit 9: Recently Viewed — now persisted with useLocalStorage */}
-      <RecentlyViewed items={recentlyViewed} onClear={clearRecent} />
+      {/* Digit 9: Recently viewed (Week 11: shows "Waiting to sync" while queued offline) */}
+      <RecentlyViewed items={recentlyViewed} onClear={clearRecent} pending={pending} />
     </>
   )
 }

@@ -4,8 +4,7 @@ import RecentlyViewed from '../components/RecentlyViewed.jsx'
 
 
 export default function RecentPage() {
-  const { recentlyViewed, clearRecent } = useRecentlyViewed()
-
+  const { recentlyViewed, clearRecent, pending } = useRecentlyViewed()
   return (
     <section>
       <h2 className="section-title">Recently viewed</h2>
@@ -14,8 +13,7 @@ export default function RecentPage() {
           Nothing viewed yet. <Link to="/">Browse the vendors</Link>
         </p>
       ) : (
-        <RecentlyViewed items={recentlyViewed} onClear={clearRecent} />
-      )}
+        <RecentlyViewed items={recentlyViewed} onClear={clearRecent} pending={pending} />      )}
     </section>
   )
 }

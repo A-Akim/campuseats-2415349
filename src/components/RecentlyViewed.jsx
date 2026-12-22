@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-export default function RecentlyViewed({ items, onClear }) {
+export default function RecentlyViewed({ items, onClear, pending }) {
   if (!items || items.length === 0) return null
 
   return (
@@ -11,6 +11,9 @@ export default function RecentlyViewed({ items, onClear }) {
           Clear
         </button>
       </div>
+      {pending && (
+        <p className="pending-note">Waiting to sync: saved on this phone, it will update when you are online.</p>
+      )}
       <ul className="recent-list">
         {items.map((item) => (
           <li key={item.id} className="recent-row">

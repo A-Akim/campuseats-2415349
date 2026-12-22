@@ -11,12 +11,18 @@ export default function RecentlyViewed({ items, onClear }) {
           Clear
         </button>
       </div>
-      <ul style={{ paddingLeft: '1.2rem', margin: '0.5rem 0 0' }}>
+      <ul className="recent-list">
         {items.map((item) => (
-          <li key={item.id}>
-            <Link to={`/vendor/${item.vendorId}`}>{item.name}</Link>
-            {' '}
-            <small style={{ color: '#666' }}>({item.vendorName})</small> - RM {item.price.toFixed(2)}
+          <li key={item.id} className="recent-row">
+            {/* Week 10: photo links are cached by the menu-images rule (CacheFirst) */}
+            {item.photoUrl
+              ? <img className="recent-thumb" src={item.photoUrl} alt="" loading="lazy" />
+              : <span className="recent-thumb recent-letter" aria-hidden="true">{item.name.charAt(0)}</span>}
+            <div>
+              <Link to={`/vendor/${item.vendorId}`}>{item.name}</Link>
+              <br />
+              <small style={{ color: '#666' }}>{item.vendorName} · RM {item.price.toFixed(2)}</small>
+            </div>
           </li>
         ))}
       </ul>

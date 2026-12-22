@@ -113,3 +113,9 @@ The AI initially suggested calling setRecentlyViewed([]) directly inside the syn
 - What I asked: Guidance for Lab 10 Part B: switching to vite-plugin-pwa, filling TODOs 1–5 (maskable icon, /__/ denylist, 30-day image expiry, update prompt), the README offline table, and my Recently viewed thumbnails step.
 - What I kept, changed or rejected, and why: Kept the lab config but added ico to globPatterns so my favicon is precached; added a "Recent" link in the header because /recent was only reachable through the app shortcut; wrote the README "Why" column in my own words.
 - One thing the AI got wrong and how I fixed it: The photos did not show at first. The AI's first steps missed that my recently viewed list stores a copy of each item, so entries saved before I added photoUrl stayed null, and that I had to rebuild and click Reload because of registerType 'prompt'. I re-added the items after rebuilding and the photos appeared.
+
+## Week 11
+- Tool(s): Claude
+- What I asked: Guidance for Lab 11 Part B: Firestore offline persistence, the online status hook and offline banner, disabling login/register offline, placing orders offline with "Waiting to send", the vendor adding menu items offline, the OfflineBanner test, and making Recently viewed work offline.
+- What I kept, changed or rejected, and why: Kept the lab's approach (don't await writes offline, show pending state from hasPendingWrites). Changed the code to fit my own files: my orders service uses subscribeToMyOrders instead of the starter's subscribeWhere, and my addMenuItem takes no photo argument because photos are links. Left out connectFirestoreEmulator because I don't use the emulator.
+- One thing the AI got wrong and how I fixed it: When I added the online hook to HomePage, two statements ended up on one line and the build failed ("Expected a semicolon"). I asked for the whole file again and replaced it, and the build worked.

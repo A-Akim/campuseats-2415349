@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
+
 function LoginPage() {
+    const online = useOnlineStatus()
     const { login, loginWithGoogle } = useAuth()
     const navigate = useNavigate()
     const location = useLocation()
@@ -16,7 +19,6 @@ function LoginPage() {
         setError('')
         setBusy(true)
         try {
-            // TODO 3: await login(email, password), then navigate(goTo, { replace: true })
             await login(email, password)
             navigate(goTo, { replace: true })
         } catch (err) {
@@ -28,7 +30,6 @@ function LoginPage() {
     async function handleGoogle() {
         setError('')
         try {
-            // TODO 4: same as TODO 3, but await loginWithGoogle()
             await loginWithGoogle()
             navigate(goTo, { replace: true })
         } catch (err) {
@@ -46,10 +47,12 @@ function LoginPage() {
                 <input id="password" type="password" value={password}
                     onChange={(e) => setPassword(e.target.value)} required />
                 {error && <p className="field-error" role="alert">{error}</p>}
-                <button type="submit" className="btn" disabled={busy}>
+                {!online && <p className="field-error">You need a connection to log in.</p>}
+                <button type="submit" className="btn" disabled={busy || !online}>
                     {busy ? 'Logging in…' : 'Log in'}
                 </button>
-                <button type="button" className="btn btn-outline" onClick={handleGoogle}>
+                <button type="button" className="btn btn-outline"
+                    onClick={handleGoogle} disabled={!online}>
                     Continue with Google
                 </button>
                 <p className="muted">No account? <Link to="/register"

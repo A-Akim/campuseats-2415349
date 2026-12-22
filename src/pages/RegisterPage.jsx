@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function RegisterPage() {
   const { register } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const online = useOnlineStatus()
   const goTo = location.state?.from ?? '/'
 
   const [name, setName] = useState('')
@@ -70,7 +72,8 @@ function RegisterPage() {
 
         {error && <p className="field-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn" disabled={busy}>
+        {!online && <p className="field-error">You need a connection to register.</p>}
+        <button type="submit" className="btn" disabled={busy || !online}>
           {busy ? 'Creating…' : 'Register'}
         </button>
 

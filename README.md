@@ -28,4 +28,12 @@ If you are developing a production application, we recommend using TypeScript wi
 | /__/auth/ (Google sign-in) | Denylist | Network only | These are Firebase's own pages, if the worker answered them with index.html, Google sign-in would break, and signing in needs the network anyway |
 | Menu photos (links) | menu-images | CacheFirst | A photo rarely changes, so loading it from the phone saves mobile data and still shows offline, expiration (60 photos, 30 days) stops the cache growing for ever |
 | Firestore and Auth | Not the worker | (Week 11) | Firestore and Auth are live data with their own offline cache (switched on in Week 11), caching them in the worker could show old orders or stale login state |
+| Firestore and Auth | Not the worker | Firestore local cache (IndexedDB) | Firestore keeps its own copy and queues writes made offline; Auth needs Google's servers, so login is disabled offline |
 
+## Offline checklist
+- [x] Visit home and one vendor online, go offline, reload: menus show
+- [x] Place an order offline: the cart empties and "Waiting to send" shows
+- [x] Reconnect: the label disappears and the order is in the Firestore console
+- [x] Offline, Log in and Register are disabled with a message
+- [x] Vendor adds a menu item offline: it syncs when back online
+- [x] Recently viewed updates offline and syncs when back online (personal feature, Step 5)

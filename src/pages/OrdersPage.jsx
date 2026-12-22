@@ -5,7 +5,7 @@ import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 export default function OrdersPage() {
-  const { orders, loading, error } = useMyOrders()
+    const { orders, loading, error, fromCache } = useMyOrders()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -23,6 +23,7 @@ export default function OrdersPage() {
   return (
     <section className="container" style={{ padding: '2rem 1rem' }}>
       <h2 className="section-title">My Orders</h2>
+            {fromCache && <p className="cache-note">Saved copy from your last connection.</p>}
       <ul className="order-list" style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         {orders.map((order) => (
           <li key={order.id} className="card" style={{ padding: '1rem', border: '1px solid #ddd', borderRadius: '8px' }}>
@@ -39,6 +40,11 @@ export default function OrdersPage() {
             
             {/* Live status tracker */}
             <OrderStatus status={order.status} />
+                        {order.pending && (
+              <p className="pending-note">
+                Waiting to send: it will go automatically when you are online.
+              </p>
+            )}
             {order.status === 'Received' && <OrderActions order={order} />}
 
           </li>
